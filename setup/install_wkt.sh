@@ -42,7 +42,7 @@ ufw allow from 192.168.1.58 to any port 6175
 ufw enable
 
 mkdir -p /tmp/wkterminal && cd /tmp/wkterminal
-wget -O wkterminal "https://github.com/YMKTEAM/wkterminal/releases/download/wkterminal/wkterminal.zip"
+wget -O wkterminal "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
 unzip -o wkterminal
 
 set -e
