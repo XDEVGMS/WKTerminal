@@ -8,12 +8,12 @@ __        __   _     _  __           ___  ____
    \_/\_/ \___|_.__/|_|\_\___|\__, |\___/|____/ 
                               |___/             
 
------ WebKeyOS Terminal Web  -----
+----- WebKeyOS Terminal Linux Web  -----
 EOF
 
 echo ""
 
-read -p "Install WebKeyOS Terminal Web, ¿do you want to continue? (y/n) " agree
+read -p "Install Terminal Linux Web, ¿do you want to continue? (y/n) " agree
 
 if [[ $agree != "y" ]]; then
   echo "Starting preparations for WebKeyOS Core."
@@ -30,10 +30,13 @@ else
 fi
 
 # Build dependencies
+echo "Update and Build dependencies"
 $sudo apt-get update
 $sudo apt-get install -y unzip wget build-essential autoconf automake libtool libssl-dev libpam0g-dev zlib1g-dev
+clean
 
 # Firewall
+echo "Intall Firewall and Update conf."
 if command -v ufw >/dev/null 2>&1; then
   # ufw is already installed: only open the terminal port
   echo "ufw is already installed, opening only port 6175"
@@ -47,7 +50,9 @@ else
   $sudo ufw allow 6175/tcp
   $sudo ufw --force enable
 fi
+clear
 
+echo "Download and extract WKTerminal"
 # Download and extract
 rm -rf /tmp/wkterminal
 mkdir -p /tmp/wkterminal
