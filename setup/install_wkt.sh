@@ -94,6 +94,8 @@ $sudo systemctl daemon-reload
 $sudo systemctl enable wkterminal
 $sudo systemctl restart wkterminal
 
+clear
+
 #WkTerminal ready on localhost and port 6175"
 ip_address=$(hostname -I | awk '{print $1}')
 echo "WkTerminal ready at http://$ip_address:6175"
