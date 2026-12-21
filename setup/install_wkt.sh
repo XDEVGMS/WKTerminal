@@ -1,5 +1,12 @@
 #!/bin/bash
 clear
+# Captura la ruta absoluta real al iniciar el script
+SCRIPT_PATH="$(realpath "$0")"
+# Cleanup script safely
+cleanup() {
+  sudo rm -f -- "$SCRIPT_PATH"
+}
+trap cleanup EXIT
 cat << "EOF"
 __        __   _     _  __           ___  ____  
 \ \      / /__| |__ | |/ /___ _   _ / _ \/ ___| 
@@ -97,20 +104,16 @@ $sudo systemctl restart wkterminal
 #WkTerminal ready on localhost and port 6175"
 clear
 
-echo "WKTerminal"
+echo "--WKTerminal"
 echo ""
 ip_address=$(hostname -I | awk '{print $1}')
-echo "ENG"
+echo "--ENG"
 echo "WkTerminal ready at http://$ip_address:6175"
 echo "You can also create a shortcut on your WebKeyOS desktop using the same IP and port."
 echo ""
-echo "ESP"
+echo "--ESP"
 echo "WkTerminal lista en http://$ip_address:6175"
 echo "Puede crear un acceso directo en su escritorio WebKeyOS con la misma IP y puerto."
 echo ""
 
-# Cleanup script safely
-cleanup() {
-  sudo rm -f -- "$SCRIPT_PATH"
-}
-trap cleanup EXIT
+
