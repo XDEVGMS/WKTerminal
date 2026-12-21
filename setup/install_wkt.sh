@@ -108,4 +108,9 @@ echo "ESP"
 echo "WkTerminal lista en http://$ip_address:6175"
 echo "Puede crear un acceso directo en su escritorio WebKeyOS con la misma IP y puerto."
 echo ""
-rm -f -- "$0"
+
+# Cleanup script safely
+cleanup() {
+  sudo rm -f -- "$SCRIPT_PATH"
+}
+trap cleanup EXIT
