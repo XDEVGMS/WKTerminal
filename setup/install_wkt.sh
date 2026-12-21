@@ -32,8 +32,9 @@ fi
 # Build dependencies
 echo "Update and Build dependencies"
 $sudo apt-get update
+$sudo apt autoremove
 $sudo apt-get install -y unzip wget build-essential autoconf automake libtool libssl-dev libpam0g-dev zlib1g-dev
-clear
+
 
 # Firewall
 echo "Intall Firewall and Update conf."
