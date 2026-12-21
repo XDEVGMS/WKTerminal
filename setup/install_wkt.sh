@@ -45,7 +45,7 @@ mkdir -p /tmp/wkterminal && cd /tmp/wkterminal
 wget -O wkterminal "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
 unzip -o wkterminal
 
-chmod 755 /tmp/wkterminal/
+chmod +x configure depcomp install-sh missing config.guess config.sub ltmain.sh
 
 set -e
 ./configure --disable-ssl
