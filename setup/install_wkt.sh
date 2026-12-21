@@ -67,7 +67,7 @@ chmod +x configure depcomp install-sh missing config.guess config.sub ltmain.sh
 ./configure --disable-ssl
 sed -i '/HAVE_OPENSSL/d' config.h
 sed -i '/#include "config.h"/a #include <stdint.h>' libhttp/server.c
-make clean
+make clear
 make
 $sudo make install
 
