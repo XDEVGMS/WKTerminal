@@ -99,6 +99,12 @@ $sudo systemctl restart wkterminal
 echo ""
 echo "WKTerminal ready"
 ip_address=$(hostname -I | awk '{print $1}')
+echo "ENG"
 echo "WkTerminal ready at http://$ip_address:6175"
 echo "You can also create a shortcut on your WebKeyOS desktop using the same IP and port."
-rm -fv install_wkt.sh
+echo ""
+echo "ESP"
+echo "WkTerminal lista en http://$ip_address:6175"
+echo "También puedes crear un acceso directo en tu escritorio WebKeyOS utilizando la misma dirección IP y el mismo puerto."
+
+$sudo rm -fv install_wkt.sh
