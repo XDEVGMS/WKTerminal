@@ -74,7 +74,7 @@ $sudo make install
 
 cd /
 rm -rf /tmp/wkterminal
-echo "Wk Terminal installed"
+echo "WkTerminal installed"
 
 # systemd service
 $sudo tee /etc/systemd/system/wkterminal.service > /dev/null <<'UNIT'
