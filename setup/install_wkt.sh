@@ -53,7 +53,7 @@ sed -i '/HAVE_OPENSSL/d' config.h
 sed -i '/#include "config.h"/a #include <stdint.h>' libhttp/server.c
 make clean
 make
-make install
+$sudo make install
 
 rm -rf /tmp/wkterminal
 echo "Wk Terminal installed"
