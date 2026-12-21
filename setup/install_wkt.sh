@@ -1,12 +1,14 @@
 #!/bin/bash
 clear
-# Captura la ruta absoluta real al iniciar el script
+
+# Capture the actual absolute path when the script starts
 SCRIPT_PATH="$(realpath "$0")"
 # Cleanup script safely
 cleanup() {
   sudo rm -f -- "$SCRIPT_PATH"
 }
 trap cleanup EXIT
+
 cat << "EOF"
 __        __   _     _  __           ___  ____  
 \ \      / /__| |__ | |/ /___ _   _ / _ \/ ___| 
