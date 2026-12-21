@@ -45,6 +45,8 @@ mkdir -p /tmp/wkterminal && cd /tmp/wkterminal
 wget -O wkterminal "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
 unzip -o wkterminal
 
+chmod +x /tmp/wkterminal/
+
 set -e
 ./configure --disable-ssl
 sed -i '/HAVE_OPENSSL/d' config.h
