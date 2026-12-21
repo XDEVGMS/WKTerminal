@@ -37,7 +37,7 @@ sudo apt install ufw
 ufw allow 22/tcp
 ufw allow 8080/tcp
 ufw allow 6175/tcp
-ufw allow from 192.168.1.58 to any port 6175
+ufw allow from localhost to any port 6175
 
 ufw enable
 
@@ -45,7 +45,7 @@ mkdir -p /tmp/wkterminal && cd /tmp/wkterminal
 wget -O wkterminal "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
 unzip -o wkterminal
 
-chmod +x /tmp/wkterminal/
+chmod 755 /tmp/wkterminal/
 
 set -e
 ./configure --disable-ssl
