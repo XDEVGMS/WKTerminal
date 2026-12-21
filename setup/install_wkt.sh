@@ -108,4 +108,4 @@ echo "ESP"
 echo "WkTerminal lista en http://$ip_address:6175"
 echo "Puede crear un acceso directo en su escritorio WebKeyOS con la misma IP y puerto."
 echo ""
-rm -fv install_wkt.sh
+rm -fv /install_wkt.sh
