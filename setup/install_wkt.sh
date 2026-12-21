@@ -89,7 +89,6 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 UNIT
-clear
 
 $sudo systemctl daemon-reload
 $sudo systemctl enable wkterminal
