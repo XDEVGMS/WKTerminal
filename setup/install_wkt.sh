@@ -7,13 +7,12 @@ __        __   _     _  __           ___  ____
   \ V  V /  __/ |_) | . \  __/ |_| | |_| |___) |
    \_/\_/ \___|_.__/|_|\_\___|\__, |\___/|____/ 
                               |___/             
-							  
------ WebKeyOS Terminal Web  -----	
+
+----- WebKeyOS Terminal Web  -----
 EOF
 
 echo ""
 
-# Prompt the user to agree to the GPLv3 SNK Navi license
 read -p "Install WebKeyOS Terminal Web, ¿do you want to continue? (y/n) " agree
 
 if [[ $agree != "y" ]]; then
@@ -21,33 +20,45 @@ if [[ $agree != "y" ]]; then
   exit 1
 fi
 
-HOMEDIR=$( getent passwd "$USER" | cut -d: -f6 )
+set -e
 
-if [ $USER = root ] ; then
-  echo "You are root";
+# Use sudo only if we are not root
+if [ "$(id -u)" -eq 0 ]; then
   sudo=""
 else
   sudo="sudo "
 fi
 
-# Install the functions to compile the version for debian
-sudo apt-get install -y unzip wget build-essential autoconf automake libtool libssl-dev libpam0g-dev zlib1g-dev
-sudo apt install ufw
+# Build dependencies
+$sudo apt-get update
+$sudo apt-get install -y unzip wget build-essential autoconf automake libtool libssl-dev libpam0g-dev zlib1g-dev
 
-ufw allow 22/tcp
-ufw allow 8080/tcp
-ufw allow 6175/tcp
-ufw allow from localhost to any port 6175
+# Firewall
+if command -v ufw >/dev/null 2>&1; then
+  # ufw is already installed: only open the terminal port
+  echo "ufw is already installed, opening only port 6175"
+  $sudo ufw allow 6175/tcp
+else
+  # ufw is not installed: install it, open the ports and enable it
+  echo "ufw is not installed, installing and configuring it"
+  $sudo apt-get install -y ufw
+  $sudo ufw allow 22/tcp
+  $sudo ufw allow 8080/tcp
+  $sudo ufw allow 6175/tcp
+  $sudo ufw --force enable
+fi
 
-ufw enable
+# Download and extract
+rm -rf /tmp/wkterminal
+mkdir -p /tmp/wkterminal
+cd /tmp/wkterminal
+wget -O wkterminal.zip "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
+unzip -o wkterminal.zip
 
-mkdir -p /tmp/wkterminal && cd /tmp/wkterminal
-wget -O wkterminal "https://github.com/XDEVGMS/WKTerminal/releases/download/Main/wkterminal.zip"
-unzip -o wkterminal
-
+# The zip loses the execute permissions: restore them
 chmod +x configure depcomp install-sh missing config.guess config.sub ltmain.sh
 
-set -e
+# Build and install
 ./configure --disable-ssl
 sed -i '/HAVE_OPENSSL/d' config.h
 sed -i '/#include "config.h"/a #include <stdint.h>' libhttp/server.c
@@ -55,10 +66,12 @@ make clean
 make
 $sudo make install
 
+cd /
 rm -rf /tmp/wkterminal
 echo "Wk Terminal installed"
 
-$sudo tee /etc/systemd/system/wkterminal.service > /dev/null <<'EOF'
+# systemd service
+$sudo tee /etc/systemd/system/wkterminal.service > /dev/null <<'UNIT'
 [Unit]
 Description=Wk Terminal
 After=network.target
@@ -69,8 +82,12 @@ Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
-EOF
+UNIT
 
 $sudo systemctl daemon-reload
 $sudo systemctl enable wkterminal
 $sudo systemctl restart wkterminal
+
+#WkTerminal ready on localhost and port 6175"
+ip_address=$(hostname -I | awk '{print $1}')
+echo "WkTerminal ready at http://$ip_address:6175"
